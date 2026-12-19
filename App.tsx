@@ -1,45 +1,81 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState, useEffect } from 'react';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { seedDatabase } from './Database';
+import MainFrame from './Components/Mainframe';
+import HomePage from './Pages/HomePage';
+import PanduanPage from './Pages/PanduanPage';
+import JemputPage from './Pages/JemputPage';
+import PoinPage from './Pages/PoinPage';
+import FormJadwalPage from './Pages/FormJadwalPage';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+const App = () => {
+  const [halamanAktif, setHalamanAktif] = useState('beranda');
+  const [jadwalEdit, setJadwalEdit] = useState({});
+  const [dbSiap, setDbSiap] = useState(false);
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  useEffect(() => {
+    const siapkanDb = async () => {
+      await seedDatabase();
+      setDbSiap(true);
+    };
+    siapkanDb();
+  }, []);
+
+  const bukaTambahJadwal = () => {
+    setJadwalEdit({});
+    setHalamanAktif('formJadwal');
+  };
+
+  const bukaEditJadwal = (item) => {
+    setJadwalEdit(item);
+    setHalamanAktif('formJadwal');
+  };
+
+  const tampilkanHalaman = () => {
+    if (!dbSiap) {
+      return <></>;
+    }
+    if (halamanAktif === 'beranda') {
+      return <HomePage pindahHalaman={setHalamanAktif} />;
+    }
+    if (halamanAktif === 'panduan') {
+      return <PanduanPage pindahHalaman={setHalamanAktif} />;
+    }
+    if (halamanAktif === 'jemput') {
+      return (
+        <JemputPage
+          onTambahJadwal={bukaTambahJadwal}
+          onEditJadwal={bukaEditJadwal}
+        />
+      );
+    }
+    if (halamanAktif === 'poin') {
+      return <PoinPage pindahHalaman={setHalamanAktif} />;
+    }
+    if (halamanAktif === 'formJadwal') {
+      return (
+        <FormJadwalPage
+          jadwalEdit={jadwalEdit}
+          onKembali={() => setHalamanAktif('jemput')}
+        />
+      );
+    }
+    return <HomePage pindahHalaman={setHalamanAktif} />;
+  };
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <SafeAreaView style={{ flex: 1, backgroundColor: '#F8FAF9' }}>
+        <MainFrame
+          halamanAktif={halamanAktif}
+          onGantiHalaman={setHalamanAktif}
+          tampilkanNavbar={halamanAktif !== 'formJadwal'}
+        >
+          {tampilkanHalaman()}
+        </MainFrame>
+      </SafeAreaView>
     </SafeAreaProvider>
   );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+};
 
 export default App;
