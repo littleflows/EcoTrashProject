@@ -26,7 +26,7 @@ const App = () => {
     setHalamanAktif('formJadwal');
   };
 
-  const bukaEditJadwal = (item) => {
+  const bukaEditJadwal = (item: any) => {
     setJadwalEdit(item);
     setHalamanAktif('formJadwal');
   };

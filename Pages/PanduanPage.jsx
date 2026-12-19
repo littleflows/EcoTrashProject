@@ -5,7 +5,7 @@ import database from '../Database';
 import KategoriCard from '../Components/KategoriCard';
 import DetailSampahCard from '../Components/DetailSampahCard';
 
-const PanduanPage = () => {
+const PanduanPage = ({ pindahHalaman }) => {
   const [daftarKategori, setDaftarKategori] = useState([]);
   const [kategoriAktifSlug, setKategoriAktifSlug] = useState('anorganik');
   const [daftarItemDetail, setDaftarItemDetail] = useState([]);

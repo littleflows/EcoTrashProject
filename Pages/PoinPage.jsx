@@ -4,7 +4,7 @@ import database from '../Database';
 import SaldoPoinCard from '../Components/SaldoPoinCard';
 import RewardCard from '../Components/RewardCard';
 
-const PoinPage = () => {
+const PoinPage = ({ pindahHalaman }) => {
   const [userRecord, setUserRecord] = useState(null);
   const [saldoPoin, setSaldoPoin] = useState('0');
   const [daftarReward, setDaftarReward] = useState([]);
